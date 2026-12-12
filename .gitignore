@@ -1,0 +1,10 @@
+# Deployment sensitive details (Never commit or push to any server)
+deploy.md
+.env
+.env.local
+.env.*.local
+.vercel
+node_modules/
+
+# Gemini app internal logs/caches
+.gemini/

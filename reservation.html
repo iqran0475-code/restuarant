@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Table Reservation - ZAIKA Restaurant</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <a href="index.html" class="logo-container">
+      <span class="logo-title">ZAIKA</span>
+      <span class="logo-subtitle">Taste of Karachi</span>
+    </a>
+
+    <!-- Pure CSS Hamburger Toggle -->
+    <input type="checkbox" id="nav-toggle" class="nav-toggle-input">
+    <label for="nav-toggle" class="mobile-toggle" aria-label="Toggle Navigation">
+      <i class="fa-solid fa-bars"></i>
+    </label>
+
+    <div class="nav-wrapper">
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="menu.html" class="nav-link">Menu</a>
+        <a href="gallery.html" class="nav-link">Gallery</a>
+        <a href="reservation.html" class="nav-link active">Reservation</a>
+        <a href="contact.html" class="nav-link">Contact Us</a>
+      </nav>
+
+      <!-- Cart Icon Option (Display Only) -->
+      <a href="menu.html" class="cart-button" title="Shopping Cart">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span class="cart-badge">0</span>
+      </a>
+
+      <a href="reservation.html" class="btn-book-header">Book A Table</a>
+    </div>
+  </header>
+
+  <!-- RESERVATION HERO SECTION & FORM -->
+  <section class="reservation-hero-banner">
+    <h1 class="reservation-heading">Table Book Karein</h1>
+    <p class="reservation-desc">Apne family aur doston ke saath Zaika mein ek yaadgar dinner ka maza uthayein. Live table availability dekhein aur aaj hi apni table reserve karein.</p>
+
+    <div class="reservation-workspace">
+      <!-- RESERVATION FORM CARD -->
+      <div class="reservation-card">
+        <div id="formMessage" class="reservation-alert" role="alert" aria-live="polite" hidden></div>
+
+        <form id="reservationForm" novalidate>
+          <div class="reservation-form-group">
+            <label for="resName" class="reservation-label">Full Name</label>
+            <input type="text" id="resName" name="customerName" class="reservation-input" placeholder="e.g. Muhammad Ali" minlength="2" maxlength="100" required>
+          </div>
+
+          <div class="reservation-form-row">
+            <div class="reservation-form-group">
+              <label for="resEmail" class="reservation-label">Email Address</label>
+              <input type="email" id="resEmail" name="customerEmail" class="reservation-input" placeholder="e.g. ali@example.com" maxlength="150" required>
+            </div>
+
+            <div class="reservation-form-group">
+              <label for="resPhone" class="reservation-label">Phone Number</label>
+              <input type="tel" id="resPhone" name="customerPhone" class="reservation-input" placeholder="e.g. 0300-1234567" required>
+            </div>
+          </div>
+
+          <div class="reservation-form-row">
+            <div class="reservation-form-group">
+              <label for="resDate" class="reservation-label">Select Date</label>
+              <input type="date" id="resDate" name="reservationDate" class="reservation-input" required>
+            </div>
+
+            <div class="reservation-form-group">
+              <label for="resTime" class="reservation-label">Select Time (12:00 PM - 11:30 PM)</label>
+              <input type="time" id="resTime" name="reservationTime" class="reservation-input" min="12:00" max="23:30" required>
+            </div>
+          </div>
+
+          <div class="reservation-form-row">
+            <div class="reservation-form-group">
+              <label for="resGuests" class="reservation-label">Number of Guests</label>
+              <select id="resGuests" name="guests" class="reservation-input" required>
+                <option value="" disabled selected>Choose number of guests</option>
+                <option value="1">1 Person</option>
+                <option value="2">2 People (Couple)</option>
+                <option value="3">3 People</option>
+                <option value="4">4 People</option>
+                <option value="5">5 People</option>
+                <option value="6">6 People (Family)</option>
+                <option value="8">8 People (Family)</option>
+                <option value="10">10 People (Large Gathering)</option>
+              </select>
+            </div>
+
+            <div class="reservation-form-group">
+              <label for="resTable" class="reservation-label">Select Table</label>
+              <select id="resTable" name="tableNumber" class="reservation-input" required>
+                <option value="" disabled selected>Select an available table</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" id="btnSubmitBooking" class="btn-confirm-booking">Confirm Booking</button>
+          <p class="form-disclaimer">* Each reservation holds your table for 90 minutes. One table per customer per time slot.</p>
+        </form>
+
+        <!-- BOOKING CONFIRMATION PANEL -->
+        <div id="bookingConfirmation" class="booking-confirmation" hidden>
+          <div class="confirmation-icon">
+            <i class="fa-solid fa-circle-check"></i>
+          </div>
+          <h2 class="confirmation-title">Reservation Confirmed!</h2>
+          <p class="confirmation-subtitle">We look forward to hosting you at Zaika Restaurant.</p>
+          <div id="confirmationDetails" class="confirmation-details"></div>
+          <button type="button" id="btnNewReservation" class="btn-confirm-booking">Make Another Reservation</button>
+        </div>
+      </div>
+
+      <!-- LIVE 10-TABLE AVAILABILITY PANEL -->
+      <div class="tables-availability-card">
+        <div class="tables-header">
+          <div>
+            <h2 class="tables-title">Live Table Availability</h2>
+            <p id="availabilitySlotLabel" class="tables-subtitle">Checking real-time status for all 10 tables...</p>
+          </div>
+          <button type="button" id="btnRefreshTables" class="btn-refresh-tables" title="Refresh Availability">
+            <i class="fa-solid fa-rotate-right"></i> Refresh
+          </button>
+        </div>
+
+        <div class="tables-legend">
+          <span class="legend-item"><span class="legend-dot available"></span> Available</span>
+          <span class="legend-item"><span class="legend-dot reserved"></span> Reserved</span>
+          <span class="legend-item"><span class="legend-dot selected"></span> Selected</span>
+        </div>
+
+        <div id="tablesGrid" class="tables-grid" aria-live="polite">
+          <!-- 10 tables rendered dynamically -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER SECTION -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <!-- 1st Column -->
+      <div class="footer-col">
+        <h3 class="footer-logo">ZAIKA</h3>
+        <p class="footer-about-text">Zaika mein hum Karachi ka asli desi zaiqa aap tak pohanchate hain. Fresh ingredients, traditional masalay aur dil se banaya gaya khana hamari pehchan hai.</p>
+      </div>
+
+      <!-- 2nd Column -->
+      <div class="footer-col">
+        <h4 class="footer-col-title">Quick Links</h4>
+        <div class="footer-links-list">
+          <a href="index.html" class="footer-link-item">Home</a>
+          <a href="about.html" class="footer-link-item">About Us</a>
+          <a href="menu.html" class="footer-link-item">Menu</a>
+          <a href="gallery.html" class="footer-link-item">Gallery</a>
+          <a href="reservation.html" class="footer-link-item">Reservation</a>
+          <a href="contact.html" class="footer-link-item">Contact Us</a>
+        </div>
+      </div>
+
+      <!-- 3rd Column -->
+      <div class="footer-col">
+        <h4 class="footer-col-title">Contact Us</h4>
+        <div class="footer-contact-details">
+          <div class="footer-contact-line">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>Address: Main Tariq Road, Karachi</span>
+          </div>
+          <div class="footer-contact-line">
+            <i class="fa-solid fa-phone"></i>
+            <span>Phone: 021-34567890</span>
+          </div>
+          <div class="footer-contact-line">
+            <i class="fa-solid fa-envelope"></i>
+            <span>Email: info@zaikarestaurant.com</span>
+          </div>
+          <div class="footer-contact-line">
+            <i class="fa-solid fa-clock"></i>
+            <span>Opening Hours: 12pm - 12am</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copyright">© 2026 Zaika Restaurant. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script src="reservation.js" defer></script>
+</body>
+</html>

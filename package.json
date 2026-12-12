@@ -1,0 +1,12 @@
+{
+  "name": "zaika-restaurant",
+  "version": "1.0.0",
+  "description": "Zaika Restaurant website with dynamic 10-table reservation system backed by Supabase and Vercel Serverless Functions.",
+  "type": "module",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "dev": "vercel dev"
+  }
+}

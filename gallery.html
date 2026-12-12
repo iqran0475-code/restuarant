@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Gallery - ZAIKA Restaurant</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <a href="index.html" class="logo-container">
+      <span class="logo-title">ZAIKA</span>
+      <span class="logo-subtitle">Taste of Karachi</span>
+    </a>
+
+    <!-- Pure CSS Hamburger Toggle -->
+    <input type="checkbox" id="nav-toggle" class="nav-toggle-input">
+    <label for="nav-toggle" class="mobile-toggle" aria-label="Toggle Navigation">
+      <i class="fa-solid fa-bars"></i>
+    </label>
+
+    <div class="nav-wrapper">
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="menu.html" class="nav-link">Menu</a>
+        <a href="gallery.html" class="nav-link active">Gallery</a>
+        <a href="reservation.html" class="nav-link">Reservation</a>
+        <a href="contact.html" class="nav-link">Contact Us</a>
+      </nav>
+
+      <!-- Cart Icon Option (Display Only) -->
+      <a href="menu.html" class="cart-button" title="Shopping Cart">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span class="cart-badge">0</span>
+      </a>
+
+      <a href="reservation.html" class="btn-book-header">Book A Table</a>
+    </div>
+  </header>
+
+  <!-- GALLERY HERO SECTION -->
+  <section class="menu-page-header">
+    <h1 class="menu-page-title">Our Food Gallery</h1>
+    <p class="menu-page-desc">A glimpse of our delicious food, traditional recipes, and special moments at Zaika.</p>
+  </section>
+
+  <!-- FOOD GALLERY SECTION (9 FOOD IMAGES) -->
+  <section class="gallery-section" style="padding-top: 15px; padding-bottom: 50px;">
+    <div class="gallery-grid-9">
+      <!-- 1: Chicken Biryani -->
+      <div class="gallery-item">
+        <img src="images/chicken biryani.jpg" alt="Chicken Biryani" class="gallery-img-full">
+        <div class="gallery-overlay">Chicken Biryani</div>
+      </div>
+
+      <!-- 2: Mutton Karahi -->
+      <div class="gallery-item">
+        <img src="images/mutton karahi.jfif" alt="Mutton Karahi" class="gallery-img-full">
+        <div class="gallery-overlay">Mutton Karahi</div>
+      </div>
+
+      <!-- 3: Malai Boti BBQ -->
+      <div class="gallery-item">
+        <img src="images/bbq.jfif" alt="Malai Boti BBQ" class="gallery-img-full">
+        <div class="gallery-overlay">Malai Boti BBQ</div>
+      </div>
+
+      <!-- 4: Chicken Tikka -->
+      <div class="gallery-item">
+        <img src="images/tikka.jfif" alt="Chicken Tikka" class="gallery-img-full">
+        <div class="gallery-overlay">Chicken Tikka</div>
+      </div>
+
+      <!-- 5: Seekh Kebab -->
+      <div class="gallery-item">
+        <img src="images/kabab.jfif" alt="Seekh Kebab" class="gallery-img-full">
+        <div class="gallery-overlay">Seekh Kebab</div>
+      </div>
+
+      <!-- 6: Traditional Pakistani Food Platter -->
+      <div class="gallery-item">
+        <img src="images/platter bbq.jfif" alt="Traditional Pakistani Food Platter" class="gallery-img-full">
+        <div class="gallery-overlay">Traditional Pakistani Food Platter</div>
+      </div>
+
+      <!-- 7: Beef Biryani -->
+      <div class="gallery-item">
+        <img src="images/beef biryani.jfif" alt="Beef Biryani" class="gallery-img-full">
+        <div class="gallery-overlay">Beef Biryani</div>
+      </div>
+
+      <!-- 8: Chicken Karahi -->
+      <div class="gallery-item">
+        <img src="images/karahi gost.jpg" alt="Chicken Karahi" class="gallery-img-full">
+        <div class="gallery-overlay">Chicken Karahi</div>
+      </div>
+
+      <!-- 9: Fresh Mango Juice -->
+      <div class="gallery-item">
+        <img src="images/mango.jfif" alt="Fresh Mango Juice" class="gallery-img-full">
+        <div class="gallery-overlay">Fresh Mango Juice</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESTAURANT INTERIOR SECTION -->
+  <section class="interior-section">
+    <h2 class="interior-title">Our Restaurant</h2>
+    <div class="interior-grid">
+      <!-- 1: Beautiful Restaurant Interior -->
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80" alt="Beautiful Restaurant Interior" class="interior-img">
+        <div class="gallery-overlay">Beautiful Restaurant Interior</div>
+      </div>
+
+      <!-- 2: Family Dining Area -->
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=600&q=80" alt="Family Dining Area" class="interior-img">
+        <div class="gallery-overlay">Family Dining Area</div>
+      </div>
+
+      <!-- 3: Traditional Food Preparation Area -->
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=600&q=80" alt="Traditional Food Preparation Area" class="interior-img">
+        <div class="gallery-overlay">Traditional Food Preparation Area</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER SECTION -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <!-- 1st Column -->
+      <div class="footer-col">
+        <h3 class="footer-logo">ZAIKA</h3>
+        <p class="footer-about-text">Zaika mein hum Karachi ka asli desi zaiqa aap tak pohanchate hain. Fresh ingredients, traditional masalay aur dil se banaya gaya khana hamari pehchan hai.</p>
+      </div>
+
+      <!-- 2nd Column -->
+      <div class="footer-col">
+        <h4 class="footer-col-title">Quick Links</h4>
+        <div class="footer-links-list">
+          <a href="index.html" class="footer-link-item">Home</a>
+          <a href="about.html" class="footer-link-item">About Us</a>
+          <a href="menu.html" class="footer-link-item">Menu</a>
+          <a href="gallery.html" class="footer-link-item">Gallery</a>
+          <a href="reservation.html" class="footer-link-item">Reservation</a>
+          <a href="contact.html" class="footer-link-item">Contact Us</a>
+        </div>
+      </div>
+
+      <!-- 3rd Column -->
+      <div class="footer-col">
+        <h4 class="footer-col-title">Contact Us</h4>
+        <div class="footer-contact-details">
+          <div class="footer-contact-line">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>Address: Main Tariq Road, Karachi</span>
+          </div>
+          <div class="footer-contact-line">
+            <i class="fa-solid fa-phone"></i>
+            <span>Phone: 021-34567890</span>
+          </div>
+          <div class="footer-contact-line">
+            <i class="fa-solid fa-envelope"></i>
+            <span>Email: info@zaikarestaurant.com</span>
+          </div>
+          <div class="footer-contact-line">
+            <i class="fa-solid fa-clock"></i>
+            <span>Opening Hours: 12pm - 12am</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copyright">© 2026 Zaika Restaurant. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

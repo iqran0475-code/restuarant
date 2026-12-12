@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZAIKA - Taste of Karachi | Authentic Pakistani Restaurant</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <a href="index.html" class="logo-container">
+      <span class="logo-title">ZAIKA</span>
+      <span class="logo-subtitle">Taste of Karachi</span>
+    </a>
+
+    <!-- Pure CSS Hamburger Toggle -->
+    <input type="checkbox" id="nav-toggle" class="nav-toggle-input">
+    <label for="nav-toggle" class="mobile-toggle" aria-label="Toggle Navigation">
+      <i class="fa-solid fa-bars"></i>
+    </label>
+
+    <div class="nav-wrapper">
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="menu.html" class="nav-link">Menu</a>
+        <a href="gallery.html" class="nav-link">Gallery</a>
+        <a href="reservation.html" class="nav-link">Reservation</a>
+        <a href="contact.html" class="nav-link">Contact Us</a>
+      </nav>
+
+      <!-- Cart Icon Option (Display Only) -->
+      <a href="menu.html" class="cart-button" title="Shopping Cart">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span class="cart-badge">0</span>
+      </a>
+
+      <a href="reservation.html" class="btn-book-header">Book A Table</a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero-section">
+    <span class="hero-subtitle">Welcome To Zaika</span>
+    <h1 class="hero-title">Karachi Ka Asli Zaika, Ab Ek Jagah</h1>
+    <p class="hero-desc">Dum Biryani, Karahi Gosht aur BBQ - Jo ek dafa khaye, wo bar bar aaye.</p>
+    <div class="hero-buttons">
+      <a href="menu.html" class="btn-hero-menu">View Menu</a>
+      <a href="reservation.html" class="btn-hero-table">Book A Table</a>
+    </div>
+  </section>
+
+  <!-- ABOUT PREVIEW SECTION -->
+  <section class="about-section">
+    <div class="about-image-wrapper">
+      <img src="images/desi.jfif" alt="Authentic Karachi Desi Khana" class="about-image">
+    </div>
+    <div class="about-content">
+      <span class="section-label">About Our Restaurant</span>
+      <h2 class="about-title">Hamari Kahani</h2>
+      <p class="about-desc">Zaika 2010 se Karachi ke logo ko apne haath ka asli desi khana khila raha hai. Hamare masale, hamara dum aur hamara pyaar - yehi hamari pehchan hai.</p>
+      <a href="about.html" class="btn-dark-green">Read More</a>
+    </div>
+  </section>
+
+  <!-- POPULAR DISHES SECTION -->
+  <section class="popular-section">
+    <span class="section-label">Our Special Menu</span>
+    <h2 class="popular-title">Sab Se Zyada Pasand Kiye Jane Wale</h2>
+
+    <div class="dishes-cards-row">
+      <!-- 1st Card: Chicken Biryani -->
+      <div class="dish-card">
+        <img src="images/chicken biryani.jpg" alt="Pakistani Chicken Biryani" class="dish-card-img">
+        <div class="dish-card-body">
+          <div class="dish-card-header">
+            <h3 class="dish-name">Chicken Biryani</h3>
+            <span class="dish-price">Rs. 450</span>
+          </div>
+          <p class="dish-desc">Delicious aromatic basmati rice cooked with traditional spices and tender chicken.</p>
+          <a href="menu.html#biryani" class="btn-order"><i class="fa-solid fa-utensils"></i> Order Now</a>
+        </div>
+      </div>
+
+      <!-- 2nd Card: Karahi Gosht -->
+      <div class="dish-card">
+        <img src="images/mutton karahi.jfif" alt="Traditional Pakistani Mutton Karahi" class="dish-card-img">
+        <div class="dish-card-body">
+          <div class="dish-card-header">
+            <h3 class="dish-name">Karahi Gosht</h3>
+            <span class="dish-price">Rs. 1200</span>
+          </div>
+          <p class="dish-desc">Fresh tender meat cooked in a traditional karahi with tomatoes, green chillies, and special spices.</p>
+          <a href="menu.html#karahi" class="btn-order"><i class="fa-solid fa-utensils"></i> Order Now</a>
+        </div>
+      </div>
+
+      <!-- 3rd Card: Malai Boti BBQ -->
+      <div class="dish-card">
+        <img src="images/bbq.jfif" alt="Pakistani Malai Boti BBQ" class="dish-card-img">
+        <div class="dish-card-body">
+          <div class="dish-card-header">
+            <h3 class="dish-name">Malai Boti BBQ</h3>
+            <span class="dish-price">Rs. 800</span>
+          </div>
+          <p class="dish-desc">Soft and juicy chicken pieces marinated in creamy spices and grilled to perfection.</p>
+          <a href="menu.html#bbq" class="btn-order"><i class="fa-solid fa-utensils"></i> Order Now</a>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <a href="menu.html" class="btn-dark-green">View Full Menu</a>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE ZAIKA SECTION -->
+  <section class="why-section">
+    <h2 class="why-title">Why Choose Zaika?</h2>
+    <div class="why-columns">
+      <!-- 1st Column -->
+      <div class="why-card">
+        <div class="why-icon">
+          <i class="fa-solid fa-mortar-pestle"></i>
+        </div>
+        <h3 class="why-item-title">Fresh Masale</h3>
+        <p class="why-desc">Fresh ingredients and traditional spices in every dish.</p>
+      </div>
+
+      <!-- 2nd Column -->
+      <div class="why-card">
+        <div class="why-icon">
+          <i class="fa-solid fa-truck-fast"></i>
+        </div>
+        <h3 class="why-item-title">Fast Delivery</h3>
+        <p class="why-desc">Hot and fresh food delivered to your doorstep.</p>
+      </div>
+
+      <!-- 3rd Column -->
+      <div class="why-card">
+        <div class="why-icon">
+          <i class="fa-solid fa-users"></i>
+        </div>
+        <h3 class="why-item-title">Family Hall</h3>
+        <p class="why-desc">A comfortable and welcoming space for the whole family.</p>
+      </div>
+
+      <!-- 4th Column -->
+      <div class="why-card">
+        <div class="why-icon">
+          <i class="fa-solid fa-award"></i>
+        </div>
+        <h3 class="why-item-title">Best Taste</h3>
+        <p class="why-desc">Authentic Karachi taste made with love and passion.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOME GALLERY PREVIEW SECTION -->
+  <section class="gallery-section">
+    <h2 class="gallery-title">Our Food Gallery</h2>
+    <div class="gallery-grid-3">
+      <!-- 1: Chicken Biryani -->
+      <div class="gallery-item">
+        <img src="images/chicken biryani.jpg" alt="Chicken Biryani" class="gallery-img-preview">
+        <div class="gallery-overlay">Chicken Biryani</div>
+      </div>
+
+      <!-- 2: Mutton Karahi -->
+      <div class="gallery-item">
+        <img src="images/mutton karahi.jfif" alt="Mutton Karahi" class="gallery-img-preview">
+        <div class="gallery-overlay">Mutton Karahi</div>
+      </div>
+
+      <!-- 3: Malai Boti BBQ -->
+      <div class="gallery-item">
+        <img src="images/bbq.jfif" alt="Malai Boti BBQ" class="gallery-img-preview">
+        <div class="gallery-overlay">Malai Boti BBQ</div>
+      </div>
+    </div>
+
+    <div>
+      <a href="gallery.html" class="btn-dark-green">View Full Gallery</a>
+    </div>
+  </section>
+
+  <!-- FOOTER SECTION -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <!-- 1st Column -->
+      <div class="footer-col">
+        <h3 class="footer-logo">ZAIKA</h3>
+        <p class="footer-about-text">Zaika mein hum Karachi ka asli desi zaiqa aap tak pohanchate hain. Fresh ingredients, traditional masalay aur dil se banaya gaya khana hamari pehchan hai.</p>
+      </div>
+
+      <!-- 2nd Column -->
+      <div class="footer-col">
+        <h4 class="footer-col-title">Quick Links</h4>
+        <div class="footer-links-list">
+          <a href="index.html" class="footer-link-item">Home</a>
+          <a href="about.html" class="footer-link-item">About Us</a>
+          <a href="menu.html" class="footer-link-item">Menu</a>
+          <a href="gallery.html" class="footer-link-item">Gallery</a>
+          <a href="reservation.html" class="footer-link-item">Reservation</a>
+          <a href="contact.html" class="footer-link-item">Contact Us</a>
+        </div>
+      </div>
+
+      <!-- 3rd Column -->
+      <div class="footer-col">
+        <h4 class="footer-col-title">Contact Us</h4>
+        <div class="footer-contact-details">
+          <div class="footer-contact-line">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>Address: Main Tariq Road, Karachi</span>
+          </div>
+          <div class="footer-contact-line">
+            <i class="fa-solid fa-phone"></i>
+            <span>Phone: 021-34567890</span>
+          </div>
+          <div class="footer-contact-line">
+            <i class="fa-solid fa-envelope"></i>
+            <span>Email: info@zaikarestaurant.com</span>
+          </div>
+          <div class="footer-contact-line">
+            <i class="fa-solid fa-clock"></i>
+            <span>Opening Hours: 12pm - 12am</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copyright">© 2026 Zaika Restaurant. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
