@@ -1,0 +1,48 @@
+> Build a complete full-stack dynamic project for Zaika Restaurant. Tech stack: HTML, CSS, JavaScript, PHP, MySQL. Do not change my existing design, only make it functional.
+>
+> 1. DATABASE - Create http://database.sql:
+> Database name: zaika_db
+> Create tables:
+> a) tables (id, table_no, seats, location, status)
+> Insert 10 tables: Table 1 to 10, seats 2, 4, 6, 8.
+> b) bookings (id, table_id, customer_name, phone, ip_address VARCHAR(45), booking_date DATE, start_time TIME, end_time TIME, guests_count INT, booking_type VARCHAR(20) normal/custom, booked_at_micro DATETIME(6), status VARCHAR(20) confirmed/reserved/cancelled)
+> Add UNIQUE KEY unique_booking (table_id, booking_date, start_time)
+> c) ip_logs (id, ip_address, booking_date, booking_count)
+> d) menu_items (id, item_name, category VARCHAR(50), price INT, description, image VARCHAR(255))
+> Categories must be exactly 3: 1) Starters, 2) Main Course, 3) Desserts & Drinks
+> Insert at least 6 items in each category. Example: Starters: Chicken Tikka, Soup, Samosa. Main Course: Biryani, Karahi, BBQ Platter. Desserts & Drinks: Kheer, Gulab Jamun, Mint Margarita.
+>
+> 2. BACKEND - Create these PHP files:
+> http://db.php: Connect to localhost, user root, password empty, db zaika_db using PDO with error mode exception.
+> book_table.php: Handle booking form POST. Steps:
+> - Get real IP from REMOTE_ADDR and HTTP_X_FORWARDED_FOR.
+> - Check in ip_logs: If this IP already has 1 booking today, reject and return error "You have already booked a table today. You can book again tomorrow."
+> - Start DB transaction, use SELECT ... FOR UPDATE on tables row to lock it.
+> - Check overlapping booking: SELECT where table_id = ? AND booking_date = ? AND start_time < new_end AND end_time > new_start AND status != 'cancelled'. If found, rollback and show "This table is just Reserved by someone else".
+> - Save booking with microtime: booked_at_micro = date('Y-m-d H:i:s.u') using microtime(true). This is for microsecond race condition. First click wins.
+> - Commit transaction, insert into ip_logs.
+> check_availability.php: API that returns JSON of all tables. Logic: If current time > end_time, table is automatically Available. If current time is between start_time and end_time, table is Booked.
+> http://menu.php and get_menu.php?category=: Fetch menu items from database grouped by category. Return JSON.
+> http://admin.php: Admin panel with login (admin / 12345). Show full table of all bookings: Name, Phone, IP, Table, Date, Time, Guests, Type, Microsecond Time, Status. Add Cancel button to free table.
+>
+> 3. FRONTEND - Booking System:
+> Show all tables as cards. Color: Green = Available, Red = Booked, Yellow = Reserved.
+> Under each table show: "Booked 7-8 PM, Available after 8 PM" if booked.
+> Booking form fields: Name, Phone, Date, Start Time, End Time, Booking Type Radio: Normal / Custom Party.
+> If Custom Party selected, show extra field: "How many people?" guests_count. If guests > 8, show note: "Special arrangement will be made for you" and allow booking of combined tables.
+> Use AJAX fetch to check_availability.php every 10 seconds so if someone else books, table instantly becomes Reserved without refresh.
+> Show success / error messages clearly.
+>
+> 4. FRONTEND - Menu Section with NEXT Button:
+> Divide Menu section into 3 parts. Show only 1 section at a time.
+> Page 1: Starters. Bottom has NEXT button.
+> On NEXT click, Page 2: Main Course opens.
+> On NEXT click again, Page 3: Desserts & Drinks opens.
+> Each page also has PREVIOUS button to go back.
+> Show 3 steps on top: 1. Starters -> 2. Main Course -> 3. Desserts
+> Each item card has: Image, Name, Price, Description, and Add to Order button.
+> On NEXT click, page should NOT reload, load next section with JavaScript.
+> Load menu items dynamically from database, do not hardcode.
+>
+> 5. TESTING:
+> Make sure one IP cannot book 2 tables in one day. Make sure same table cannot be double booked even if 2 users click at same millisecond.

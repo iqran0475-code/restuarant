@@ -8,31 +8,38 @@
   const btnRefreshTables = document.getElementById('btnRefreshTables');
 
   const inputName = document.getElementById('resName');
-  const inputEmail = document.getElementById('resEmail');
   const inputPhone = document.getElementById('resPhone');
+  const inputEmail = document.getElementById('resEmail');
   const inputDate = document.getElementById('resDate');
-  const inputTime = document.getElementById('resTime');
+  const inputStartTime = document.getElementById('resStartTime');
+  const inputEndTime = document.getElementById('resEndTime');
+  const inputRemarks = document.getElementById('resRemarks');
   const inputGuests = document.getElementById('resGuests');
+  const inputCustomGuests = document.getElementById('resCustomGuests');
+  const normalGuestsGroup = document.getElementById('normalGuestsGroup');
+  const customGuestsGroup = document.getElementById('customGuestsGroup');
+  const specialArrangementNote = document.getElementById('specialArrangementNote');
+  const bookingTypeRadios = document.querySelectorAll('input[name="booking_type"]');
   const selectTable = document.getElementById('resTable');
 
   const tablesGrid = document.getElementById('tablesGrid');
   const availabilitySlotLabel = document.getElementById('availabilitySlotLabel');
 
   const DEFAULT_TABLES = [
-    { tableNumber: 1, label: 'Table 1', capacity: 2, zone: 'Window Side', isAvailable: true },
-    { tableNumber: 2, label: 'Table 2', capacity: 2, zone: 'Window Side', isAvailable: true },
-    { tableNumber: 3, label: 'Table 3', capacity: 4, zone: 'Main Dining Hall', isAvailable: true },
-    { tableNumber: 4, label: 'Table 4', capacity: 4, zone: 'Main Dining Hall', isAvailable: true },
-    { tableNumber: 5, label: 'Table 5', capacity: 4, zone: 'Main Dining Hall', isAvailable: true },
-    { tableNumber: 6, label: 'Table 6', capacity: 4, zone: 'Garden View', isAvailable: true },
-    { tableNumber: 7, label: 'Table 7', capacity: 6, zone: 'Garden View', isAvailable: true },
-    { tableNumber: 8, label: 'Table 8', capacity: 6, zone: 'Family Lounge', isAvailable: true },
-    { tableNumber: 9, label: 'Table 9', capacity: 8, zone: 'Family Lounge', isAvailable: true },
-    { tableNumber: 10, label: 'Table 10', capacity: 10, zone: 'Royal Majlis', isAvailable: true },
+    { id: 1, tableNumber: 1, label: 'Table 1', capacity: 2, zone: 'Window Side', status: 'available', isAvailable: true, statusNote: 'Available now' },
+    { id: 2, tableNumber: 2, label: 'Table 2', capacity: 2, zone: 'Window Side', status: 'available', isAvailable: true, statusNote: 'Available now' },
+    { id: 3, tableNumber: 3, label: 'Table 3', capacity: 4, zone: 'Main Dining Hall', status: 'available', isAvailable: true, statusNote: 'Available now' },
+    { id: 4, tableNumber: 4, label: 'Table 4', capacity: 4, zone: 'Main Dining Hall', status: 'available', isAvailable: true, statusNote: 'Available now' },
+    { id: 5, tableNumber: 5, label: 'Table 5', capacity: 4, zone: 'Main Dining Hall', status: 'available', isAvailable: true, statusNote: 'Available now' },
+    { id: 6, tableNumber: 6, label: 'Table 6', capacity: 4, zone: 'Garden View', status: 'available', isAvailable: true, statusNote: 'Available now' },
+    { id: 7, tableNumber: 7, label: 'Table 7', capacity: 6, zone: 'Garden View', status: 'available', isAvailable: true, statusNote: 'Available now' },
+    { id: 8, tableNumber: 8, label: 'Table 8', capacity: 6, zone: 'Family Lounge', status: 'available', isAvailable: true, statusNote: 'Available now' },
+    { id: 9, tableNumber: 9, label: 'Table 9', capacity: 8, zone: 'Family Lounge', status: 'available', isAvailable: true, statusNote: 'Available now' },
+    { id: 10, tableNumber: 10, label: 'Table 10', capacity: 8, zone: 'Royal Majlis', status: 'available', isAvailable: true, statusNote: 'Available now' },
   ];
 
   let currentTables = [...DEFAULT_TABLES];
-  let selectedTableNumber = null;
+  let selectedTableIds = [];
   let isLoadingAvailability = false;
 
   function getTodayLocalISO() {
@@ -43,29 +50,52 @@
     return `${yyyy}-${mm}-${dd}`;
   }
 
+  function addMinutesToTime(timeStr, minsToAdd) {
+    const [hh, mm] = timeStr.split(':').map(Number);
+    const total = hh * 60 + mm + minsToAdd;
+    const capped = Math.min(total, 23 * 60 + 59);
+    const outH = String(Math.floor(capped / 60)).padStart(2, '0');
+    const outM = String(capped % 60).padStart(2, '0');
+    return `${outH}:${outM}`;
+  }
+
   function getDefaultDateTime() {
     const now = new Date();
     const minutesNow = now.getHours() * 60 + now.getMinutes();
 
-    // Default to 19:00 if it's before 18:30
     if (minutesNow <= 18 * 60 + 30) {
-      return { date: getTodayLocalISO(), time: '19:00' };
+      return { date: getTodayLocalISO(), startTime: '19:00', endTime: '20:30' };
     }
 
-    // Round up to next 30-minute slot + 30 min buffer
     const nextSlot = Math.ceil((minutesNow + 30) / 30) * 30;
-    if (nextSlot <= 23 * 60 + 30) {
+    if (nextSlot <= 23 * 60) {
       const hh = String(Math.floor(nextSlot / 60)).padStart(2, '0');
       const mm = String(nextSlot % 60).padStart(2, '0');
-      return { date: getTodayLocalISO(), time: `${hh}:${mm}` };
+      const startTime = `${hh}:${mm}`;
+      return { date: getTodayLocalISO(), startTime, endTime: addMinutesToTime(startTime, 90) };
     }
 
-    // Past 23:00 -> default to tomorrow at 19:00
     const tomorrow = new Date(now.getTime() + 24 * 60 * 60 * 1000);
     const yyyy = tomorrow.getFullYear();
     const mm = String(tomorrow.getMonth() + 1).padStart(2, '0');
     const dd = String(tomorrow.getDate()).padStart(2, '0');
-    return { date: `${yyyy}-${mm}-${dd}`, time: '19:00' };
+    return { date: `${yyyy}-${mm}-${dd}`, startTime: '19:00', endTime: '20:30' };
+  }
+
+  function getBookingType() {
+    const checked = document.querySelector('input[name="booking_type"]:checked');
+    return checked ? checked.value : 'normal';
+  }
+
+  function getGuestsCount() {
+    if (getBookingType() === 'custom') {
+      return Number(inputCustomGuests.value);
+    }
+    return Number(inputGuests.value);
+  }
+
+  function isCombinedMode() {
+    return getBookingType() === 'custom' && getGuestsCount() > 8;
   }
 
   function showMessage(text, type = 'error') {
@@ -88,28 +118,51 @@
     return `${hour12}:${mStr} ${suffix}`;
   }
 
+  function updateBookingTypeUI() {
+    const isCustom = getBookingType() === 'custom';
+    normalGuestsGroup.hidden = isCustom;
+    customGuestsGroup.hidden = !isCustom;
+
+    if (!isCustom) {
+      specialArrangementNote.hidden = true;
+      if (selectedTableIds.length > 1) {
+        selectedTableIds = [selectedTableIds[0]];
+      }
+    } else {
+      const guests = getGuestsCount();
+      specialArrangementNote.hidden = !(guests > 8);
+      if (guests <= 8 && selectedTableIds.length > 1) {
+        selectedTableIds = [selectedTableIds[0]];
+      }
+    }
+    syncTableSelectOptions();
+    renderTablesGrid();
+  }
+
   function syncTableSelectOptions() {
-    const prevValue = selectedTableNumber ? String(selectedTableNumber) : '';
     selectTable.innerHTML = '<option value="" disabled>Select an available table</option>';
 
     currentTables.forEach((table) => {
       const option = document.createElement('option');
-      option.value = String(table.tableNumber);
+      option.value = String(table.id || table.tableNumber);
       option.disabled = !table.isAvailable;
-      option.textContent = table.isAvailable
-        ? `${table.label} (${table.zone} - Up to ${table.capacity} guests)`
-        : `${table.label} (Reserved)`;
+      if (table.isAvailable) {
+        option.textContent = `${table.label} (${table.zone} - ${table.capacity} seats)`;
+      } else {
+        const label = table.status === 'booked' ? 'Booked' : 'Reserved';
+        option.textContent = `${table.label} (${label})`;
+      }
       selectTable.appendChild(option);
     });
 
-    const selectedStillAvailable = currentTables.some(
-      (t) => String(t.tableNumber) === prevValue && t.isAvailable
+    // Keep only still-available selected tables
+    selectedTableIds = selectedTableIds.filter((id) =>
+      currentTables.some((t) => Number(t.id || t.tableNumber) === Number(id) && t.isAvailable)
     );
 
-    if (selectedStillAvailable) {
-      selectTable.value = prevValue;
+    if (selectedTableIds.length > 0) {
+      selectTable.value = String(selectedTableIds[0]);
     } else {
-      selectedTableNumber = null;
       selectTable.value = '';
     }
   }
@@ -118,13 +171,15 @@
     tablesGrid.innerHTML = '';
 
     currentTables.forEach((table) => {
-      const isSelected = selectedTableNumber === table.tableNumber && table.isAvailable;
+      const tid = Number(table.id || table.tableNumber);
+      const isSelected = selectedTableIds.includes(tid) && table.isAvailable;
       const tile = document.createElement('button');
       tile.type = 'button';
       tile.className = 'table-tile';
 
       if (!table.isAvailable) {
-        tile.classList.add('reserved');
+        const cls = table.status === 'booked' ? 'booked' : 'reserved';
+        tile.classList.add(cls);
         tile.disabled = true;
         tile.setAttribute('aria-disabled', 'true');
       } else if (isSelected) {
@@ -133,8 +188,15 @@
         tile.classList.add('available');
       }
 
-      const statusText = !table.isAvailable ? 'Reserved' : isSelected ? 'Selected' : 'Available';
-      const statusClass = !table.isAvailable ? 'reserved' : isSelected ? 'selected' : 'available';
+      let statusText = 'Available';
+      let statusClass = 'available';
+      if (!table.isAvailable) {
+        statusText = table.status === 'booked' ? 'Booked' : 'Reserved';
+        statusClass = table.status === 'booked' ? 'booked' : 'reserved';
+      } else if (isSelected) {
+        statusText = 'Selected';
+        statusClass = 'selected';
+      }
 
       const top = document.createElement('div');
       top.className = 'table-tile-top';
@@ -152,16 +214,36 @@
 
       const meta = document.createElement('div');
       meta.className = 'table-tile-meta';
-      meta.textContent = `${table.zone} • Up to ${table.capacity} Guests`;
+      meta.textContent = `${table.zone} • ${table.capacity} Seats`;
+
+      const note = document.createElement('div');
+      note.className = 'table-tile-note';
+      note.textContent = table.statusNote || (table.isAvailable ? 'Available now' : statusText);
 
       tile.appendChild(top);
       tile.appendChild(meta);
+      tile.appendChild(note);
+
+      if (table.lastCustomerRemarks) {
+        const remarksEl = document.createElement('div');
+        remarksEl.className = 'table-tile-remarks';
+        remarksEl.textContent = `Last Remarks: ${table.lastCustomerRemarks}`;
+        tile.appendChild(remarksEl);
+      }
 
       if (table.isAvailable) {
         tile.addEventListener('click', () => {
-          selectedTableNumber = table.tableNumber;
-          selectTable.value = String(table.tableNumber);
           clearMessage();
+          if (isCombinedMode()) {
+            if (selectedTableIds.includes(tid)) {
+              selectedTableIds = selectedTableIds.filter((id) => id !== tid);
+            } else {
+              selectedTableIds.push(tid);
+            }
+          } else {
+            selectedTableIds = [tid];
+          }
+          selectTable.value = selectedTableIds.length > 0 ? String(selectedTableIds[0]) : '';
           renderTablesGrid();
         });
       }
@@ -172,9 +254,10 @@
 
   async function fetchAvailability() {
     const dateVal = inputDate.value;
-    const timeVal = inputTime.value;
+    const startVal = inputStartTime.value;
+    const endVal = inputEndTime.value;
 
-    if (!dateVal || !timeVal) {
+    if (!dateVal || !startVal) {
       availabilitySlotLabel.textContent = 'Select a date and time to view live table availability.';
       renderTablesGrid();
       syncTableSelectOptions();
@@ -184,11 +267,17 @@
     if (isLoadingAvailability) return;
     isLoadingAvailability = true;
     btnRefreshTables.disabled = true;
-    availabilitySlotLabel.textContent = `Checking live availability for ${dateVal} at ${formatDisplayTime(timeVal)}...`;
 
     try {
-      const params = new URLSearchParams({ date: dateVal, time: timeVal });
-      const response = await fetch(`/api/availability?${params.toString()}`, {
+      const params = new URLSearchParams({
+        date: dateVal,
+        start_time: startVal,
+      });
+      if (endVal && endVal > startVal) {
+        params.set('end_time', endVal);
+      }
+
+      const response = await fetch(`check_availability.php?${params.toString()}`, {
         method: 'GET',
         headers: { Accept: 'application/json' },
       });
@@ -196,24 +285,22 @@
 
       if (!response.ok || !data.success) {
         availabilitySlotLabel.textContent = data.message || 'Unable to load availability.';
-        if (response.status === 400 || response.status === 429) {
-          showMessage(data.message || 'Please check your selected date and time.', 'error');
-        }
         return;
       }
 
-      currentTables = Array.isArray(data.tables) && data.tables.length === 10
+      currentTables = Array.isArray(data.tables) && data.tables.length > 0
         ? data.tables
         : [...DEFAULT_TABLES];
 
       const availableCount = currentTables.filter((t) => t.isAvailable).length;
+      const endDisplay = endVal ? ` - ${formatDisplayTime(endVal)}` : '';
       availabilitySlotLabel.textContent =
-        `${availableCount} of 10 tables available on ${dateVal} at ${formatDisplayTime(timeVal)}`;
+        `${availableCount} of ${currentTables.length} tables available on ${dateVal} (${formatDisplayTime(startVal)}${endDisplay})`;
 
       syncTableSelectOptions();
       renderTablesGrid();
     } catch {
-      availabilitySlotLabel.textContent = 'Could not reach reservation server. Please try again.';
+      availabilitySlotLabel.textContent = 'Could not reach XAMPP server. Please check Apache & MySQL.';
     } finally {
       isLoadingAvailability = false;
       btnRefreshTables.disabled = false;
@@ -226,14 +313,22 @@
     const rows = [
       ['Booking Code', reservation.bookingCode],
       ['Customer Name', reservation.customerName],
-      ['Email Address', reservation.customerEmail],
       ['Phone Number', reservation.customerPhone],
-      ['Table Assigned', `Table ${reservation.tableNumber}`],
+      ['Table Assigned', typeof reservation.tableNumber === 'number' ? `Table ${reservation.tableNumber}` : reservation.tableNumber],
       ['Reservation Date', reservation.reservationDate],
-      ['Reservation Time', formatDisplayTime(reservation.reservationTime)],
-      ['Number of Guests', `${reservation.guests} ${Number(reservation.guests) === 1 ? 'Person' : 'People'}`],
-      ['Status', 'Confirmed'],
+      ['Time Slot', `${formatDisplayTime(reservation.startTime)} - ${formatDisplayTime(reservation.endTime)}`],
+      ['Guests', `${reservation.guests} ${Number(reservation.guests) === 1 ? 'Person' : 'People'}`],
+      ['Booking Type', reservation.bookingType === 'custom' ? 'Custom Party' : 'Normal'],
+      ['Booked At (Micro)', reservation.bookedAtMicro],
+      ['Status', reservation.status],
     ];
+
+    if (reservation.specialNote) {
+      rows.push(['Special Note', reservation.specialNote]);
+    }
+    if (reservation.lastCustomerRemarks) {
+      rows.push(['Remarks', reservation.lastCustomerRemarks]);
+    }
 
     rows.forEach(([label, value]) => {
       const row = document.createElement('div');
@@ -259,37 +354,51 @@
     const email = inputEmail.value.trim();
     const phoneDigits = inputPhone.value.replace(/\D/g, '');
     const dateVal = inputDate.value;
-    const timeVal = inputTime.value;
-    const guestsVal = Number(inputGuests.value);
-    const tableVal = Number(selectTable.value);
+    const startVal = inputStartTime.value;
+    const endVal = inputEndTime.value;
+    const guestsVal = getGuestsCount();
 
     if (name.length < 2) {
       return 'Please enter your full name (at least 2 characters).';
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-      return 'Please enter a valid email address.';
-    }
     if (phoneDigits.length < 10 || phoneDigits.length > 15) {
       return 'Please enter a valid phone number (10 to 15 digits).';
+    }
+    if (email !== '' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      return 'Please enter a valid email address.';
     }
     if (!dateVal) {
       return 'Please select a reservation date.';
     }
-    if (!timeVal || timeVal < '12:00' || timeVal > '23:30') {
-      return 'Please select a reservation time between 12:00 PM and 11:30 PM.';
+    if (!startVal || startVal < '12:00' || startVal > '23:30') {
+      return 'Please select a start time between 12:00 PM and 11:30 PM.';
+    }
+    if (!endVal || endVal <= startVal) {
+      return 'End time must be after start time.';
     }
     if (!Number.isInteger(guestsVal) || guestsVal < 1) {
-      return 'Please select the number of guests.';
+      return 'Please enter the number of guests.';
     }
-    if (!Number.isInteger(tableVal) || tableVal < 1 || tableVal > 10) {
-      return 'Please select an available table (Table 1 to Table 10).';
+    if (selectedTableIds.length === 0) {
+      return 'Please select at least one available table from the grid or dropdown.';
     }
     return null;
   }
 
+  bookingTypeRadios.forEach((radio) => {
+    radio.addEventListener('change', () => {
+      clearMessage();
+      updateBookingTypeUI();
+    });
+  });
+
+  inputCustomGuests.addEventListener('input', () => {
+    updateBookingTypeUI();
+  });
+
   selectTable.addEventListener('change', () => {
     const val = Number(selectTable.value);
-    selectedTableNumber = Number.isInteger(val) && val >= 1 && val <= 10 ? val : null;
+    selectedTableIds = Number.isInteger(val) && val >= 1 && val <= 10 ? [val] : [];
     clearMessage();
     renderTablesGrid();
   });
@@ -299,7 +408,15 @@
     fetchAvailability();
   });
 
-  inputTime.addEventListener('change', () => {
+  inputStartTime.addEventListener('change', () => {
+    clearMessage();
+    if (inputStartTime.value && (!inputEndTime.value || inputEndTime.value <= inputStartTime.value)) {
+      inputEndTime.value = addMinutesToTime(inputStartTime.value, 90);
+    }
+    fetchAvailability();
+  });
+
+  inputEndTime.addEventListener('change', () => {
     clearMessage();
     fetchAvailability();
   });
@@ -323,20 +440,23 @@
     btnSubmitBooking.textContent = 'Confirming Reservation...';
 
     try {
-      const response = await fetch('/api/reservations', {
+      const response = await fetch('book_table.php', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
         body: JSON.stringify({
-          customerName: inputName.value.trim(),
-          customerEmail: inputEmail.value.trim(),
-          customerPhone: inputPhone.value.trim(),
-          reservationDate: inputDate.value,
-          reservationTime: inputTime.value,
-          guests: Number(inputGuests.value),
-          tableNumber: Number(selectTable.value),
+          customer_name: inputName.value.trim(),
+          phone: inputPhone.value.trim(),
+          email: inputEmail.value.trim(),
+          booking_date: inputDate.value,
+          start_time: inputStartTime.value,
+          end_time: inputEndTime.value,
+          booking_type: getBookingType(),
+          guests_count: getGuestsCount(),
+          table_ids: selectedTableIds,
+          last_customer_remarks: inputRemarks ? inputRemarks.value.trim() : '',
         }),
       });
 
@@ -348,11 +468,11 @@
         return;
       }
 
-      selectedTableNumber = null;
+      selectedTableIds = [];
       renderConfirmation(data.reservation);
       await fetchAvailability();
     } catch {
-      showMessage('Network error while submitting your reservation. Please try again.', 'error');
+      showMessage('Network error while submitting your reservation. Please check XAMPP Apache.', 'error');
     } finally {
       btnSubmitBooking.disabled = false;
       btnSubmitBooking.textContent = 'Confirm Booking';
@@ -365,9 +485,11 @@
     form.reset();
     const defaults = getDefaultDateTime();
     inputDate.value = defaults.date;
-    inputTime.value = defaults.time;
-    selectedTableNumber = null;
+    inputStartTime.value = defaults.startTime;
+    inputEndTime.value = defaults.endTime;
+    selectedTableIds = [];
     clearMessage();
+    updateBookingTypeUI();
     fetchAvailability();
   });
 
@@ -375,8 +497,11 @@
   const defaults = getDefaultDateTime();
   inputDate.min = getTodayLocalISO();
   inputDate.value = defaults.date;
-  inputTime.value = defaults.time;
-  renderTablesGrid();
-  syncTableSelectOptions();
+  inputStartTime.value = defaults.startTime;
+  inputEndTime.value = defaults.endTime;
+  updateBookingTypeUI();
   fetchAvailability();
+
+  // Poll availability every 10 seconds without page refresh
+  setInterval(fetchAvailability, 10000);
 })();

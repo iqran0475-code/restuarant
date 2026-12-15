@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Our Menu - ZAIKA Restaurant</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
@@ -47,193 +47,33 @@
     <h1 class="menu-page-title">Hamara Menu</h1>
     <p class="menu-page-desc">Zaika ke lazeez khanon ka maza uthayein. Har dish fresh ingredients aur traditional masalon se tayyar ki jati hai.</p>
 
-    <!-- 5 CATEGORY LINKS (NORMAL HTML ANCHOR LINKS) -->
-    <div class="category-nav-links">
-      <a href="#biryani" class="cat-nav-link">All</a>
-      <a href="#biryani" class="cat-nav-link">Biryani</a>
-      <a href="#karahi" class="cat-nav-link">Karahi</a>
-      <a href="#bbq" class="cat-nav-link">BBQ</a>
-      <a href="#drinks" class="cat-nav-link">Drinks</a>
+    <!-- 3-STEP MENU PROGRESS BAR -->
+    <div class="menu-steps-bar" id="menuStepsBar" role="tablist" aria-label="Menu Categories">
+      <button type="button" class="menu-step-pill active" data-step="0">1. Starters</button>
+      <span class="menu-step-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+      <button type="button" class="menu-step-pill" data-step="1">2. Main Course</button>
+      <span class="menu-step-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+      <button type="button" class="menu-step-pill" data-step="2">3. Desserts &amp; Drinks</button>
     </div>
   </section>
 
-  <!-- 1. BIRYANI SECTION -->
-  <section class="menu-category-section" id="biryani">
-    <h2 class="menu-category-title">Biryani</h2>
-    <div class="menu-cards-grid">
-      <!-- 1: Chicken Biryani -->
-      <div class="menu-card">
-        <img src="images/chicken biryani.jpg" alt="Chicken Biryani" class="menu-card-img">
-        <div class="menu-card-body">
-          <div class="menu-card-top">
-            <h3 class="menu-dish-name">Chicken Biryani</h3>
-            <span class="menu-dish-price">Rs. 450</span>
-          </div>
-          <p class="menu-dish-desc">Delicious aromatic basmati rice cooked with traditional spices and tender chicken.</p>
-          <a href="reservation.html" class="btn-order-menu"><i class="fa-solid fa-utensils"></i> Order Now</a>
-        </div>
-      </div>
-
-      <!-- 2: Beef Biryani -->
-      <div class="menu-card">
-        <img src="images/beef biryani.jfif" alt="Beef Biryani" class="menu-card-img">
-        <div class="menu-card-body">
-          <div class="menu-card-top">
-            <h3 class="menu-dish-name">Beef Biryani</h3>
-            <span class="menu-dish-price">Rs. 550</span>
-          </div>
-          <p class="menu-dish-desc">Traditional beef biryani cooked with fragrant rice and rich spices.</p>
-          <a href="reservation.html" class="btn-order-menu"><i class="fa-solid fa-utensils"></i> Order Now</a>
-        </div>
-      </div>
-
-      <!-- 3: Special ZAIKA Biryani -->
-      <div class="menu-card">
-        <img src="images/special.jfif" alt="Special ZAIKA Biryani" class="menu-card-img">
-        <div class="menu-card-body">
-          <div class="menu-card-top">
-            <h3 class="menu-dish-name">Special ZAIKA Biryani</h3>
-            <span class="menu-dish-price">Rs. 650</span>
-          </div>
-          <p class="menu-dish-desc">Our special biryani prepared with premium ingredients and signature masala.</p>
-          <a href="reservation.html" class="btn-order-menu"><i class="fa-solid fa-utensils"></i> Order Now</a>
-        </div>
-      </div>
+  <!-- DYNAMIC 1-SECTION-AT-A-TIME MENU CONTAINER -->
+  <section class="menu-category-section" id="dynamicMenuSection" style="padding-bottom: 70px;">
+    <h2 class="menu-category-title" id="menuCategoryTitle">Starters</h2>
+    <div id="menuStatusMessage" class="reservation-alert info" style="max-width: 1200px; margin: 0 auto 24px;" hidden></div>
+    <div class="menu-cards-grid" id="menuCardsGrid">
+      <!-- Menu items loaded dynamically from get_menu.php -->
     </div>
-  </section>
 
-  <!-- 2. KARAHI SECTION -->
-  <section class="menu-category-section" id="karahi" style="background-color: #fffaf0;">
-    <h2 class="menu-category-title">Karahi</h2>
-    <div class="menu-cards-grid">
-      <!-- 4: Chicken Karahi -->
-      <div class="menu-card">
-        <img src="images/karahi gost.jpg" alt="Chicken Karahi" class="menu-card-img">
-        <div class="menu-card-body">
-          <div class="menu-card-top">
-            <h3 class="menu-dish-name">Chicken Karahi</h3>
-            <span class="menu-dish-price">Rs. 1100</span>
-          </div>
-          <p class="menu-dish-desc">Freshly wok-cooked tender chicken with ginger, fresh tomatoes, and green chillies.</p>
-          <a href="reservation.html" class="btn-order-menu"><i class="fa-solid fa-utensils"></i> Order Now</a>
-        </div>
-      </div>
-
-      <!-- 5: Mutton Karahi -->
-      <div class="menu-card">
-        <img src="images/mutton karahi.jfif" alt="Mutton Karahi" class="menu-card-img">
-        <div class="menu-card-body">
-          <div class="menu-card-top">
-            <h3 class="menu-dish-name">Mutton Karahi</h3>
-            <span class="menu-dish-price">Rs. 1800</span>
-          </div>
-          <p class="menu-dish-desc">Authentic desi ghee mutton karahi simmered slowly with crushed coriander and spices.</p>
-          <a href="reservation.html" class="btn-order-menu"><i class="fa-solid fa-utensils"></i> Order Now</a>
-        </div>
-      </div>
-
-      <!-- 6: White Karahi -->
-      <div class="menu-card">
-        <img src="images/white karahi.jfif" alt="White Karahi" class="menu-card-img">
-        <div class="menu-card-body">
-          <div class="menu-card-top">
-            <h3 class="menu-dish-name">White Karahi</h3>
-            <span class="menu-dish-price">Rs. 1300</span>
-          </div>
-          <p class="menu-dish-desc">Creamy and mild chicken karahi prepared with fresh dairy cream, yogurt, and crushed white pepper.</p>
-          <a href="reservation.html" class="btn-order-menu"><i class="fa-solid fa-utensils"></i> Order Now</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. BBQ SECTION -->
-  <section class="menu-category-section" id="bbq">
-    <h2 class="menu-category-title">BBQ</h2>
-    <div class="menu-cards-grid">
-      <!-- 7: Malai Boti -->
-      <div class="menu-card">
-        <img src="images/bbq.jfif" alt="Malai Boti" class="menu-card-img">
-        <div class="menu-card-body">
-          <div class="menu-card-top">
-            <h3 class="menu-dish-name">Malai Boti</h3>
-            <span class="menu-dish-price">Rs. 800</span>
-          </div>
-          <p class="menu-dish-desc">Tender chicken cubes marinated in aromatic spices, grilled to perfection, delivering smoky flavors and delicious juiciness in every bite.</p>
-          <a href="reservation.html" class="btn-order-menu"><i class="fa-solid fa-utensils"></i> Order Now</a>
-        </div>
-      </div>
-
-      <!-- 8: Chicken Tikka -->
-      <div class="menu-card">
-        <img src="images/tikka.jfif" alt="Chicken Tikka" class="menu-card-img">
-        <div class="menu-card-body">
-          <div class="menu-card-top">
-            <h3 class="menu-dish-name">Chicken Tikka</h3>
-            <span class="menu-dish-price">Rs. 450</span>
-          </div>
-          <p class="menu-dish-desc">Spicy char-grilled quarter chicken leg or breast seasoned with special Burns Road tikka masala.</p>
-          <a href="reservation.html" class="btn-order-menu"><i class="fa-solid fa-utensils"></i> Order Now</a>
-        </div>
-      </div>
-
-      <!-- 9: Seekh Kabab -->
-      <div class="menu-card">
-        <img src="images/kabab.jfif" alt="Seekh Kabab" class="menu-card-img">
-        <div class="menu-card-body">
-          <div class="menu-card-top">
-            <h3 class="menu-dish-name">Seekh Kabab</h3>
-            <span class="menu-dish-price">Rs. 600</span>
-          </div>
-          <p class="menu-dish-desc">Juicy minced beef skewers delicately seasoned with roasted coriander, mint, and flame-grilled.</p>
-          <a href="reservation.html" class="btn-order-menu"><i class="fa-solid fa-utensils"></i> Order Now</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. DRINKS SECTION -->
-  <section class="menu-category-section" id="drinks" style="background-color: #fffaf0; padding-bottom: 70px;">
-    <h2 class="menu-category-title">Drinks</h2>
-    <div class="menu-cards-grid">
-      <!-- 10: Fresh Lime -->
-      <div class="menu-card">
-        <img src="images/lime.jfif" alt="Fresh Lime" class="menu-card-img">
-        <div class="menu-card-body">
-          <div class="menu-card-top">
-            <h3 class="menu-dish-name">Fresh Lime</h3>
-            <span class="menu-dish-price">Rs. 150</span>
-          </div>
-          <p class="menu-dish-desc">Chilled sparkling soda mixed with fresh Karachi lime juice, mint leaves, and black rock salt.</p>
-          <a href="reservation.html" class="btn-order-menu"><i class="fa-solid fa-utensils"></i> Order Now</a>
-        </div>
-      </div>
-
-      <!-- 11: Mango Juice -->
-      <div class="menu-card">
-        <img src="images/mango.jfif" alt="Mango Juice" class="menu-card-img">
-        <div class="menu-card-body">
-          <div class="menu-card-top">
-            <h3 class="menu-dish-name">Mango Juice</h3>
-            <span class="menu-dish-price">Rs. 200</span>
-          </div>
-          <p class="menu-dish-desc">Sweet, thick, chilled pulpy juice prepared from authentic premium Sindhri mangoes.</p>
-          <a href="reservation.html" class="btn-order-menu"><i class="fa-solid fa-utensils"></i> Order Now</a>
-        </div>
-      </div>
-
-      <!-- 12: Cold Drink -->
-      <div class="menu-card">
-        <img src="images/cola.jfif" alt="Cold Drink" class="menu-card-img">
-        <div class="menu-card-body">
-          <div class="menu-card-top">
-            <h3 class="menu-dish-name">Cold Drink</h3>
-            <span class="menu-dish-price">Rs. 100</span>
-          </div>
-          <p class="menu-dish-desc">Ice-cold refreshing sodas (Pepsi, 7Up, Mirinda, or Pakola) served in chilled glasses.</p>
-          <a href="reservation.html" class="btn-order-menu"><i class="fa-solid fa-utensils"></i> Order Now</a>
-        </div>
-      </div>
+    <!-- PREVIOUS / NEXT SECTION NAVIGATION -->
+    <div class="menu-wizard-nav">
+      <button type="button" id="btnPrevMenu" class="btn-menu-nav" disabled>
+        <i class="fa-solid fa-arrow-left"></i> PREVIOUS
+      </button>
+      <span id="menuPageIndicator" class="menu-page-indicator">Step 1 of 3</span>
+      <button type="button" id="btnNextMenu" class="btn-menu-nav primary">
+        NEXT <i class="fa-solid fa-arrow-right"></i>
+      </button>
     </div>
   </section>
 
@@ -288,5 +128,6 @@
     </div>
   </footer>
 
+  <script src="menu.js?v=2" defer></script>
 </body>
 </html>

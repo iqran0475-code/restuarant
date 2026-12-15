@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Table Reservation - ZAIKA Restaurant</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
+
 <body>
 
   <!-- HEADER -->
@@ -45,47 +47,74 @@
   <!-- RESERVATION HERO SECTION & FORM -->
   <section class="reservation-hero-banner">
     <h1 class="reservation-heading">Table Book Karein</h1>
-    <p class="reservation-desc">Apne family aur doston ke saath Zaika mein ek yaadgar dinner ka maza uthayein. Live table availability dekhein aur aaj hi apni table reserve karein.</p>
+    <p class="reservation-desc">Apne family aur doston ke saath Zaika mein ek yaadgar dinner ka maza uthayein. Live
+      table availability dekhein aur aaj hi apni table reserve karein.</p>
 
     <div class="reservation-workspace">
       <!-- RESERVATION FORM CARD -->
       <div class="reservation-card">
         <div id="formMessage" class="reservation-alert" role="alert" aria-live="polite" hidden></div>
 
-        <form id="reservationForm" novalidate>
+        <form id="reservationForm" action="book_table.php" method="POST" novalidate>
           <div class="reservation-form-group">
             <label for="resName" class="reservation-label">Full Name</label>
-            <input type="text" id="resName" name="customerName" class="reservation-input" placeholder="e.g. Muhammad Ali" minlength="2" maxlength="100" required>
+            <input type="text" id="resName" name="customer_name" class="reservation-input"
+              placeholder="e.g. Muhammad Ali" minlength="2" maxlength="120" required>
           </div>
 
           <div class="reservation-form-row">
             <div class="reservation-form-group">
-              <label for="resEmail" class="reservation-label">Email Address</label>
-              <input type="email" id="resEmail" name="customerEmail" class="reservation-input" placeholder="e.g. ali@example.com" maxlength="150" required>
+              <label for="resPhone" class="reservation-label">Phone Number</label>
+              <input type="tel" id="resPhone" name="phone" class="reservation-input"
+                placeholder="e.g. 0300-1234567" required>
             </div>
 
             <div class="reservation-form-group">
-              <label for="resPhone" class="reservation-label">Phone Number</label>
-              <input type="tel" id="resPhone" name="customerPhone" class="reservation-input" placeholder="e.g. 0300-1234567" required>
+              <label for="resEmail" class="reservation-label">Email Address (Optional)</label>
+              <input type="email" id="resEmail" name="email" class="reservation-input"
+                placeholder="e.g. ali@example.com" maxlength="150">
             </div>
           </div>
 
           <div class="reservation-form-row">
             <div class="reservation-form-group">
               <label for="resDate" class="reservation-label">Select Date</label>
-              <input type="date" id="resDate" name="reservationDate" class="reservation-input" required>
+              <input type="date" id="resDate" name="booking_date" class="reservation-input" required>
             </div>
 
             <div class="reservation-form-group">
-              <label for="resTime" class="reservation-label">Select Time (12:00 PM - 11:30 PM)</label>
-              <input type="time" id="resTime" name="reservationTime" class="reservation-input" min="12:00" max="23:30" required>
+              <label for="resStartTime" class="reservation-label">Start Time (12:00 PM - 11:30 PM)</label>
+              <input type="time" id="resStartTime" name="start_time" class="reservation-input" min="12:00" max="23:30"
+                required>
             </div>
           </div>
 
           <div class="reservation-form-row">
             <div class="reservation-form-group">
+              <label for="resEndTime" class="reservation-label">End Time</label>
+              <input type="time" id="resEndTime" name="end_time" class="reservation-input" min="12:30" max="23:59"
+                required>
+            </div>
+
+            <div class="reservation-form-group">
+              <span class="reservation-label">Booking Type</span>
+              <div class="booking-type-group">
+                <label class="booking-type-option">
+                  <input type="radio" name="booking_type" value="normal" checked>
+                  <span>Normal</span>
+                </label>
+                <label class="booking-type-option">
+                  <input type="radio" name="booking_type" value="custom">
+                  <span>Custom Party</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="reservation-form-row">
+            <div class="reservation-form-group" id="normalGuestsGroup">
               <label for="resGuests" class="reservation-label">Number of Guests</label>
-              <select id="resGuests" name="guests" class="reservation-input" required>
+              <select id="resGuests" name="guests_count" class="reservation-input" required>
                 <option value="" disabled selected>Choose number of guests</option>
                 <option value="1">1 Person</option>
                 <option value="2">2 People (Couple)</option>
@@ -93,21 +122,37 @@
                 <option value="4">4 People</option>
                 <option value="5">5 People</option>
                 <option value="6">6 People (Family)</option>
+                <option value="7">7 People</option>
                 <option value="8">8 People (Family)</option>
-                <option value="10">10 People (Large Gathering)</option>
               </select>
+            </div>
+
+            <div class="reservation-form-group" id="customGuestsGroup" hidden>
+              <label for="resCustomGuests" class="reservation-label">How many people?</label>
+              <input type="number" id="resCustomGuests" class="reservation-input" min="2" max="100"
+                placeholder="e.g. 12">
             </div>
 
             <div class="reservation-form-group">
               <label for="resTable" class="reservation-label">Select Table</label>
-              <select id="resTable" name="tableNumber" class="reservation-input" required>
+              <select id="resTable" name="table_id" class="reservation-input" required>
                 <option value="" disabled selected>Select an available table</option>
               </select>
             </div>
           </div>
 
+          <div id="specialArrangementNote" class="reservation-alert info" hidden>
+            Special arrangement will be made for you. You can select multiple available tables from the grid to combine them.
+          </div>
+
+          <div class="reservation-form-group">
+            <label for="resRemarks" class="reservation-label">Remarks / Last Customer Remarks (Optional)</label>
+            <textarea id="resRemarks" name="last_customer_remarks" class="reservation-input" rows="2" maxlength="500"
+              placeholder="e.g. Nice service, Window seat preferred..."></textarea>
+          </div>
+
           <button type="submit" id="btnSubmitBooking" class="btn-confirm-booking">Confirm Booking</button>
-          <p class="form-disclaimer">* Each reservation holds your table for 90 minutes. One table per customer per time slot.</p>
+          <p class="form-disclaimer">* One booking per device/IP per day. Live availability refreshes automatically every 10 seconds.</p>
         </form>
 
         <!-- BOOKING CONFIRMATION PANEL -->
@@ -136,6 +181,7 @@
 
         <div class="tables-legend">
           <span class="legend-item"><span class="legend-dot available"></span> Available</span>
+          <span class="legend-item"><span class="legend-dot booked"></span> Booked</span>
           <span class="legend-item"><span class="legend-dot reserved"></span> Reserved</span>
           <span class="legend-item"><span class="legend-dot selected"></span> Selected</span>
         </div>
@@ -153,7 +199,8 @@
       <!-- 1st Column -->
       <div class="footer-col">
         <h3 class="footer-logo">ZAIKA</h3>
-        <p class="footer-about-text">Zaika mein hum Karachi ka asli desi zaiqa aap tak pohanchate hain. Fresh ingredients, traditional masalay aur dil se banaya gaya khana hamari pehchan hai.</p>
+        <p class="footer-about-text">Zaika mein hum Karachi ka asli desi zaiqa aap tak pohanchate hain. Fresh
+          ingredients, traditional masalay aur dil se banaya gaya khana hamari pehchan hai.</p>
       </div>
 
       <!-- 2nd Column -->
@@ -198,6 +245,7 @@
     </div>
   </footer>
 
-  <script src="reservation.js" defer></script>
+  <script src="reservation.js?v=3" defer></script>
 </body>
+
 </html>
